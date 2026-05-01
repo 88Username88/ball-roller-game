@@ -1,0 +1,293 @@
+[gd_scene format=3 uid="uid://bija28ely3dax"]
+
+[ext_resource type="Script" uid="uid://dfmxw1ees42p0" path="res://level_1.gd" id="1_ootpb"]
+[ext_resource type="Texture2D" uid="uid://bdb0o18p5ha3f" path="res://Poke_Ball.webp" id="3_v38iq"]
+[ext_resource type="Texture2D" uid="uid://dswdtwh37lmhi" path="res://realistic-green-grass-on-white-panoramic-background-vector-removebg-preview.png" id="4_v8kj3"]
+
+[sub_resource type="GDScript" id="GDScript_ootpb"]
+script/source = "extends CharacterBody2D
+
+@export var launch_power = 600.0
+@export var upward_force = 250.0
+@export var rotation_speed = 15.0 
+@export var friction = 500.0 # How fast the player slows down
+var is_rotating = false
+
+func _physics_process(delta):
+	# Detect Space bar press
+	if Input.is_action_just_pressed(\"ui_accept\"): 
+		velocity.x = launch_power
+		velocity.y = -upward_force
+		is_rotating = true
+	
+	# Apply horizontal friction (slows down X movement over time)
+	velocity.x = move_toward(velocity.x, 0, friction * delta)
+	
+	# Handle rotation if launched
+	if is_rotating:
+		rotation += rotation_speed * delta
+		
+	# Apply gravity
+	if not is_on_floor():
+		velocity.y += 20 
+	else:
+		# Stop rotating and reset rotation when hitting the floor
+		is_rotating = false
+		rotation = 0 
+	
+	move_and_slide()
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dopym"]
+radius = 12.0
+height = 24.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crycw"]
+size = Vector2(905, 55)
+
+[node name="Node2D" type="Node2D" unique_id=780053036]
+script = ExtResource("1_ootpb")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=966703695]
+position = Vector2(67, 526)
+script = SubResource("GDScript_ootpb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=914585758]
+scale = Vector2(4.638035, 4.638035)
+shape = SubResource("CapsuleShape2D_dopym")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=981723389]
+show_behind_parent = true
+position = Vector2(0, 1)
+scale = Vector2(0.15783995, 0.15783995)
+texture = ExtResource("3_v38iq")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1929609981]
+position = Vector2(5, 5)
+zoom = Vector2(0.3, 0.3)
+limit_left = -250
+limit_bottom = 650
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview" type="Sprite2D" parent="." unique_id=776870192]
+position = Vector2(152, 510)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview2" type="Sprite2D" parent="." unique_id=233883805]
+position = Vector2(1050, 512)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=565754099]
+position = Vector2(439, 512)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1523854799]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=106353531]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D" unique_id=519467167]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D" unique_id=105967363]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D" unique_id=1801555171]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview" type="Sprite2D" parent="StaticBody2D" unique_id=1267360308]
+position = Vector2(1514.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview2" type="Sprite2D" parent="StaticBody2D" unique_id=87979973]
+position = Vector2(2412.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D" unique_id=1765476267]
+position = Vector2(1801.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D2" unique_id=1292361556]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D2" unique_id=41251596]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D2" unique_id=818612624]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D2/StaticBody2D" unique_id=1602139124]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D2/StaticBody2D" unique_id=1014561216]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview3" type="Sprite2D" parent="StaticBody2D" unique_id=434508238]
+position = Vector2(3318.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview4" type="Sprite2D" parent="StaticBody2D" unique_id=1805773137]
+position = Vector2(4216.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D" unique_id=1131879091]
+position = Vector2(3605.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D3" unique_id=380600126]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D3" unique_id=809980447]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D3" unique_id=1318040076]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D" unique_id=1660024981]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D" unique_id=318196291]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview" type="Sprite2D" parent="StaticBody2D/StaticBody2D3" unique_id=306533275]
+position = Vector2(1514.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview2" type="Sprite2D" parent="StaticBody2D/StaticBody2D3" unique_id=1859118303]
+position = Vector2(2412.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D/StaticBody2D3" unique_id=1288513430]
+position = Vector2(1801.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D2" unique_id=2102899283]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D2" unique_id=1265378818]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D2" unique_id=1426482208]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D2/StaticBody2D" unique_id=1896579453]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D3/StaticBody2D2/StaticBody2D" unique_id=74582776]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview5" type="Sprite2D" parent="StaticBody2D" unique_id=824688063]
+position = Vector2(6924.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview6" type="Sprite2D" parent="StaticBody2D" unique_id=2037343854]
+position = Vector2(7822.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="StaticBody2D" unique_id=1053708994]
+position = Vector2(7211.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4" unique_id=612881539]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4" unique_id=1969965274]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4" unique_id=1180253873]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D" unique_id=1247943001]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D" unique_id=1518755655]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview" type="Sprite2D" parent="StaticBody2D/StaticBody2D4" unique_id=1342998009]
+position = Vector2(1514.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview2" type="Sprite2D" parent="StaticBody2D/StaticBody2D4" unique_id=1850322763]
+position = Vector2(2412.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4" unique_id=1661040162]
+position = Vector2(1801.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D2" unique_id=1118970038]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D2" unique_id=1607072124]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D2" unique_id=1516957299]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D2/StaticBody2D" unique_id=1969917241]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D2/StaticBody2D" unique_id=2115571234]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview3" type="Sprite2D" parent="StaticBody2D/StaticBody2D4" unique_id=965504406]
+position = Vector2(3318.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview4" type="Sprite2D" parent="StaticBody2D/StaticBody2D4" unique_id=1688495971]
+position = Vector2(4216.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4" unique_id=1637985540]
+position = Vector2(3605.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3" unique_id=1728115021]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3" unique_id=202338358]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3" unique_id=1008720944]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D" unique_id=1291079082]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D" unique_id=38290527]
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3" unique_id=1803162711]
+position = Vector2(1514.5, -2)
+texture = ExtResource("4_v8kj3")
+
+[node name="RealisticGreenGrassOnWhitePanoramicBackgroundVectorRemovebgPreview2" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3" unique_id=1713566447]
+position = Vector2(2412.5, 0)
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3" unique_id=1039695824]
+position = Vector2(1801.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D2" unique_id=1454184505]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D2" unique_id=1022005887]
+texture = ExtResource("4_v8kj3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D2" unique_id=1042292578]
+position = Vector2(902, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D2/StaticBody2D" unique_id=324627008]
+position = Vector2(-0.5, 109.5)
+shape = SubResource("RectangleShape2D_crycw")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/StaticBody2D4/StaticBody2D3/StaticBody2D2/StaticBody2D" unique_id=875840943]
+texture = ExtResource("4_v8kj3")

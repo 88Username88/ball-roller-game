@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cv74w5igteoxc"]
+
+[ext_resource type="Script" uid="uid://chufnoxyeoptk" path="res://mainmenu.gd" id="1_d2nv2"]
+
+[sub_resource type="SystemFont" id="SystemFont_d2nv2"]
+font_names = PackedStringArray("Javanese Text")
+
+[sub_resource type="Theme" id="Theme_wgsso"]
+default_font = SubResource("SystemFont_d2nv2")
+default_font_size = 47
+
+[node name="Node2D" type="Node2D" unique_id=118693172]
+script = ExtResource("1_d2nv2")
+
+[node name="Button3" type="Button" parent="." unique_id=81038525]
+offset_left = -60.0
+offset_top = 364.0
+offset_right = 115.0
+offset_bottom = 479.0
+scale = Vector2(1.8838475, 0.98484194)
+theme = SubResource("Theme_wgsso")
+text = "Exit"
+flat = true
+
+[node name="Button" type="Button" parent="." unique_id=241809082]
+offset_left = -56.999996
+offset_top = 283.0
+offset_right = 118.0
+offset_bottom = 398.0
+scale = Vector2(1.8838475, 0.98484194)
+theme = SubResource("Theme_wgsso")
+text = "Play"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_play_pressed"]
